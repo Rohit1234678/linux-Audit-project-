@@ -1,0 +1,112 @@
+{
+  "host": "localhost.localdomain",
+  "date": "2025-11-09T09:46:58.455318Z",
+  "user": "root",
+  "checks": [
+    {
+      "name": "firewalld",
+      "status": "PASS",
+      "evidence": "firewalld running"
+    },
+    {
+      "name": "running_services_count",
+      "status": "INFO",
+      "evidence": 35
+    },
+    {
+      "name": "suspicious_services",
+      "status": "PASS",
+      "evidence": "No legacy insecure services detected."
+    },
+    {
+      "name": "auditd",
+      "status": "PASS",
+      "evidence": "auditd active"
+    },
+    {
+      "name": "PermitRootLogin",
+      "status": "FAIL",
+      "evidence": null,
+      "recommendation": "Set PermitRootLogin no"
+    },
+    {
+      "name": "PasswordAuthentication",
+      "status": "WARN",
+      "evidence": null,
+      "recommendation": "Use key-based auth; disable password auth if possible."
+    },
+    {
+      "name": "X11Forwarding",
+      "status": "WARN",
+      "evidence": null,
+      "recommendation": "Disable if not needed."
+    },
+    {
+      "name": "/etc/shadow",
+      "status": "FAIL",
+      "evidence": "mode 0o0",
+      "recommendation": "chmod 0o640 /etc/shadow"
+    },
+    {
+      "name": "/etc/passwd",
+      "status": "PASS",
+      "evidence": "mode 0o644"
+    },
+    {
+      "name": "/etc/sudoers",
+      "status": "PASS",
+      "evidence": "mode 0o440"
+    },
+    {
+      "name": "chkrootkit",
+      "status": "SKIP",
+      "evidence": "chkrootkit not installed"
+    },
+    {
+      "name": "selinux",
+      "status": "PASS",
+      "evidence": [
+        "SELinux status:                 enabled",
+        "SELinuxfs mount:                /sys/fs/selinux",
+        "SELinux root directory:         /etc/selinux",
+        "Loaded policy name:             targeted",
+        "Current mode:                   enforcing"
+      ]
+    },
+    {
+      "name": "net.ipv4.ip_forward",
+      "status": "PASS",
+      "evidence": "0"
+    },
+    {
+      "name": "net.ipv4.conf.all.rp_filter",
+      "status": "FAIL",
+      "evidence": "0",
+      "recommendation": "sysctl -w net.ipv4.conf.all.rp_filter=1"
+    },
+    {
+      "name": "net.ipv4.conf.all.accept_source_route",
+      "status": "PASS",
+      "evidence": "0"
+    },
+    {
+      "name": "PASS_MAX_DAYS",
+      "status": "WARN",
+      "evidence": "99999",
+      "recommendation": "Set PASS_MAX_DAYS to 90 or less."
+    },
+    {
+      "name": "PASS_MIN_LEN",
+      "status": "WARN",
+      "evidence": null,
+      "recommendation": "Set PASS_MIN_LEN to at least 8."
+    },
+    {
+      "name": "updates",
+      "status": "PASS",
+      "evidence": "No updates reported or up to date."
+    }
+  ],
+  "score": 61,
+  "grade": "Fair"
+}

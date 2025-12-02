@@ -1,0 +1,11 @@
+Remediation Plan Template
+
+Issue: [Short description of issue]
+Risk: [Why this is a risk]
+Fix: [Commands or configuration change to fix]
+Impact: [What impact this fix has on users/systems]
+Example:
+Issue: PermitRootLogin=yes in /etc/ssh/sshd_config
+Risk: Allows direct root SSH login
+Fix: Edit /etc/ssh/sshd_config and set 'PermitRootLogin no' then: sudo systemctl restart sshd
+Impact: Users must use sudo or key-based authentication
